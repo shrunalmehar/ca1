@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Flex Layout</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: #7af8b7;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            min-height: 12;
+        }
+        .sidebar {
+            background: #9b8af1;
+            width: 220px;
+            min-width: 150px;
+            padding: 1rem;
+        }
+        .main {
+            flex: 1;
+            background: #39ed93;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .boxes {
+            display: flex;
+            gap: 1rem;
+        }
+        .box {
+            flex: 1;
+            background: #e0e0e0;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 4px;
+        }
+        .footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 900px) {
+            .content {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                margin-bottom: 1rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .boxes {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">Navbar</div>
+    <div class="container">
+        <div class="content">
+            <div class="sidebar">Sidebar</div>
+            <div class="main">
+                <div>Main Content</div>
+                <div class="boxes">
+                    <div class="box">Box 1</div>
+                    <div class="box">Box 2</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">Footer</div>
+</body>
+</html>
